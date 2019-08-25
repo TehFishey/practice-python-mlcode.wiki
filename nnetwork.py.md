@@ -4,23 +4,23 @@ A somewhat crude implementation of a neural network class (along with some suppo
 
 Example use:
 
-`# Declare training set as a pair of numpy arrays - X for input/observations, Y for output.
-# In this case, let's say we have have two fields that give us some data about a pair of students (X)
-# and some test scores for those students (Y)
-X1 = np.array(([2, 9], [1, 5]), dtype=float)
-y1 = np.array(([92], [86]), dtype=float)
+`# Declare training set as a pair of numpy arrays - X for input/observations, Y for output.`
+`# In this case, let's say we have have two fields that give us some data about a pair of students (X)`
+`# and some test scores for those students (Y)`
+`X1 = np.array(([2, 9], [1, 5]), dtype=float)`
+`y1 = np.array(([92], [86]), dtype=float)`
 
-# Scaling the datasets so that they can be fed more easily into the network (the math is easier when numbers are all in the same range.)
-# Because the Y values are a percentile score (as opposed to simple relative values), we want to ensure that Y is locked to a range up to 100
-X1, y1 = nN_scale(X1, y1, Ymax=100)
+`# Scaling the datasets so that they can be fed more easily into the network (the math is easier when numbers are all in the same range.)`
+`# Because the Y values are a percentile score (as opposed to simple relative values), we want to ensure that Y is locked to a range up to 100`
+`X1, y1 = nN_scale(X1, y1, Ymax=100)`
 
-# Instantiate a nNetwork object with 2 X-nodes, 1 Y-node, and three layers of 4, 6, and 4 hidden nodes.
-# The activation functions for each node is the sigmoid function/class.
-test1 = nNetwork(2,1,[4,6,4],sigmoid)
+`# Instantiate a nNetwork object with 2 X-nodes, 1 Y-node, and three layers of 4, 6, and 4 hidden nodes.`
+`# The activation functions for each node is the sigmoid function/class.`
+`test1 = nNetwork(2,1,[4,6,4],sigmoid)`
 
-# Train the nNetwork through 10000 epochs (iterations).
-# Stop when the network's accuracy is adjusted by less than 1×10^−6 after an iteration.
-test1.train(X1, y1, 10000, rate=5, margin=0.000001)`
+`# Train the nNetwork through 10000 epochs (iterations).`
+`# Stop when the network's accuracy is adjusted by less than 1×10^−6 after an iteration.`
+`test1.train(X1, y1, 10000, rate=5, margin=0.000001)`
 
 Approximate output (Varies based on random values @ initialization)
 
