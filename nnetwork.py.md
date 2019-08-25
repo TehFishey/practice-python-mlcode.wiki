@@ -4,8 +4,7 @@ A somewhat crude implementation of a neural network class (along with some suppo
 
 Example use:
 
-`
-# Declare training set as a pair of numpy arrays - X for input/observations, Y for output.
+`# Declare training set as a pair of numpy arrays - X for input/observations, Y for output.
 # In this case, let's say we have have two fields that give us some data about a pair of students (X)
 # and some test scores for those students (Y)
 X1 = np.array(([2, 9], [1, 5]), dtype=float)
@@ -21,8 +20,7 @@ test1 = nNetwork(2,1,[4,6,4],sigmoid)
 
 # Train the nNetwork through 10000 epochs (iterations).
 # Stop when the network's accuracy is adjusted by less than 1×10^−6 after an iteration.
-test1.train(X1, y1, 10000, rate=5, margin=0.000001)
-`
+test1.train(X1, y1, 10000, rate=5, margin=0.000001)`
 
 Approximate output (Varies based on random values @ initialization)
 
@@ -43,10 +41,8 @@ Approximate output (Varies based on random values @ initialization)
 > Absolute margin of 1e-06 has been attained!
 > Training Complete!
 
-`
-# Run a test prediction using the X1 (training X set) values...
-test1.predict(X1)
-`
+`# Run a test prediction using the X1 (training X set) values...
+test1.predict(X1)`
 
 Approximate output:
 
