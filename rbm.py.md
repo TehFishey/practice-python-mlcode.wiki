@@ -1,0 +1,1 @@
+Incomplete implementation of a Restricted Boltzmann Machine (Unsupervised machine learning algorithm) using Torch/Numpy.
