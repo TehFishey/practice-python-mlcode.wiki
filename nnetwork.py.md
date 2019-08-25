@@ -52,8 +52,8 @@ Approximate output (Varies based on random values @ initialization)
 
 Approximate output:
 
-> Predictions based on input array:
-> [[1.         1.        ]
->  [0.5        0.55555556]]
-> array([[1.  , 0.92],
->        [1.  , 0.86]])
+> Predictions based on input array:<br/>
+> [[1.         1.        ]<br/>
+>  [0.5        0.55555556]]<br/>
+> array([[1.  , 0.92],<br/>
+>        [1.  , 0.86]])<br/>
