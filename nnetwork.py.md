@@ -1,0 +1,57 @@
+A somewhat crude implementation of a neural network class (along with some support classes/functions) using numpy.
+
+***
+
+Example use:
+
+`
+# Declare training set as a pair of numpy arrays - X for input/observations, Y for output.
+# In this case, let's say we have have two fields that give us some data about a pair of students (X)
+# and some test scores for those students (Y)
+X1 = np.array(([2, 9], [1, 5]), dtype=float)
+y1 = np.array(([92], [86]), dtype=float)
+
+# Scaling the datasets so that they can be fed more easily into the network (the math is easier when numbers are all in the same range.)
+# Because the Y values are a percentile score (as opposed to simple relative values), we want to ensure that Y is locked to a range up to 100
+X1, y1 = nN_scale(X1, y1, Ymax=100)
+
+# Instantiate a nNetwork object with 2 X-nodes, 1 Y-node, and three layers of 4, 6, and 4 hidden nodes.
+# The activation functions for each node is the sigmoid function/class.
+test1 = nNetwork(2,1,[4,6,4],sigmoid)
+
+# Train the nNetwork through 10000 epochs (iterations).
+# Stop when the network's accuracy is adjusted by less than 1×10^−6 after an iteration.
+test1.train(X1, y1, 10000, rate=5, margin=0.000001)
+`
+
+Approximate output (Varies based on random values @ initialization)
+
+> Training for 10000 epochs at α=5:
+> Epoch 1 SSq Loss: 0.029759544610151935
+> Epoch 2 SSq Loss: 0.0075820907561206735
+> Epoch 3 SSq Loss: 0.007223752346918432
+> Epoch 4 SSq Loss: 0.007080652339499014
+> Epoch 5 SSq Loss: 0.0070140909829356736
+> Epoch 6 SSq Loss: 0.006980354045371058
+> Epoch 7 SSq Loss: 0.006962294268862903
+> Epoch 8 SSq Loss: 0.006952257752727859
+> Epoch 9 SSq Loss: 0.006946525783197006
+> Epoch 10 SSq Loss: 0.0069431819028205576
+> Epoch 11 SSq Loss: 0.0069411956241100066
+> Epoch 12 SSq Loss: 0.006939995230658026
+> Epoch 13 SSq Loss: 0.006939995230658026
+> Absolute margin of 1e-06 has been attained!
+> Training Complete!
+
+`
+# Run a test prediction using the X1 (training X set) values...
+test1.predict(X1)
+`
+
+Approximate output:
+
+> Predictions based on input array:
+> [[1.         1.        ]
+>  [0.5        0.55555556]]
+> array([[1.  , 0.92],
+>        [1.  , 0.86]])
